@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Goalkeeper Save Game</title>
+
+<style>
+
+body{
+margin:0;
+background:#0b6623;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+
+canvas{
+background:#1e8c3a;
+display:block;
+margin:auto;
+border:3px solid white;
+cursor:none;
+}
+
+#info{
+font-size:20px;
+margin:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧤 Goalkeeper Save Game</h1>
+<div id="info">Saves: 0 | Goals: 0</div>
+
+<canvas id="game" width="800" height="450"></canvas>
+
+<script>
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let keeper = {
+x:380,
+y:360,
+width:60,
+height:20
+};
+
+let ball = {
+x:Math.random()*700+50,
+y:50,
+radius:10,
+speed:3
+};
+
+let saves = 0;
+let goals = 0;
+
+canvas.addEventListener("mousemove", function(e){
+
+const rect = canvas.getBoundingClientRect();
+keeper.x = e.clientX - rect.left - keeper.width/2;
+
+});
+
+function resetBall(){
+
+ball.x = Math.random()*700+50;
+ball.y = 50;
+
+}
+
+function update(){
+
+ball.y += ball.speed;
+
+if(
+ball.x > keeper.x &&
+ball.x < keeper.x + keeper.width &&
+ball.y + ball.radius > keeper.y
+){
+
+saves++;
+document.getElementById("info").innerText =
+"Saves: "+saves+" | Goals: "+goals;
+
+resetBall();
+
+}
+
+if(ball.y > canvas.height){
+
+goals++;
+
+document.getElementById("info").innerText =
+"Saves: "+saves+" | Goals: "+goals;
+
+resetBall();
+
+}
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+ctx.fillRect(200,20,400,10);
+
+ctx.fillStyle="cyan";
+ctx.fillRect(keeper.x,keeper.y,keeper.width,keeper.height);
+
+ctx.fillStyle="black";
+ctx.beginPath();
+ctx.arc(ball.x,ball.y,ball.radius,0,Math.PI*2);
+ctx.fill();
+
+}
+
+function gameLoop(){
+
+update();
+draw();
+requestAnimationFrame(gameLoop);
+
+}
+
+gameLoop();
+
+</script>
+
+</body>
+</html>
